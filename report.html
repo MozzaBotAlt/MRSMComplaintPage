@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f1d">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Submit a clear college complaint to the correct MRSM institution through MRSM Online.">
+    <link rel="canonical" href="https://sk-mrsm.vercel.app/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/favico.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <title>Lapor Isu MRSM | MRSM Online</title>
+    <script src="/assets/config.js"></script>
+    <script src="/assets/i18n.js" defer></script>
+    <script type="module" src="/assets/public.js"></script>
+  </head>
+  <body data-page="report">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/"><img class="mrsm-mark" src="/icons/mrsm-logo.png" alt="Logo MRSM" width="44" height="44"><span class="wordmark-copy"><span>MRSM Online<span class="period">.</span></span><small class="brand-provider"><img src="/icons/favico.png" alt="">MozzaBot</small></span></a>
+      <nav aria-label="Reporting navigation"><a href="/">Change MRSM</a><a href="#" onclick="history.back(); return false;">Cancel</a></nav>
+    </header>
+    <main id="main" class="section page-width report-layout">
+      <section>
+        <p class="eyebrow">Secure public report</p>
+        <h1>Tell us what needs attention.</h1>
+        <p class="lead compact-lead">Choose the correct MRSM. Your full name and role are published; your college credential is kept private.</p>
+        <ol class="form-guide">
+          <li><span>01</span><div><strong>Be specific</strong><p>Use the exact block, room, subject, or area where possible.</p></div></li>
+          <li><span>02</span><div><strong>Protect privacy</strong><p>Do not upload unrelated people, private documents, passwords, or sensitive details.</p></div></li>
+          <li><span>03</span><div><strong>Keep the reference</strong><p>After confirmation, the public report link lets anyone follow progress.</p></div></li>
+        </ol>
+      </section>
+      <section class="form-panel">
+        <form id="report-form" enctype="multipart/form-data">
+          <div class="form-section">
+            <p class="eyebrow">01 · College</p>
+            <label for="institutionSlug">MRSM institution <span aria-hidden="true">*</span></label>
+            <select id="institutionSlug" name="institutionSlug" required><option value="">Loading institutions…</option></select>
+          </div>
+          <div class="form-section">
+            <p class="eyebrow">02 · Reporter</p>
+            <div class="field-grid">
+              <label>Full name <span aria-hidden="true">*</span><input name="reporterName" autocomplete="name" minlength="2" maxlength="120" required placeholder="Your full name"></label>
+              <label>Your role <span aria-hidden="true">*</span><select name="reporterRole" required><option value="">Choose role</option><option value="student">Student</option><option value="teacher">Teacher</option><option value="staff">Staff</option><option value="guardian">Parent / Guardian</option><option value="other">Other</option></select></label>
+            </div>
+            <label>College credential / ID <span aria-hidden="true">*</span><input name="reporterCredential" minlength="2" maxlength="128" required placeholder="College ID or credential" autocomplete="off"></label>
+            <p class="field-note">Private. This credential is not returned by the public complaint API.</p>
+          </div>
+          <div class="form-section">
+            <p class="eyebrow">03 · Issue</p>
+            <div class="field-grid">
+              <label>Category <span aria-hidden="true">*</span><select name="category" required><option value="">Choose category</option><option value="facilities">Facilities</option><option value="cleanliness">Cleanliness</option><option value="safety">Safety</option><option value="academic">Academic</option><option value="food">Food</option><option value="hostel">Hostel</option><option value="technology">Technology</option><option value="welfare">Welfare</option><option value="other">Other</option></select></label>
+              <label>Location <span aria-hidden="true">*</span><input name="location" minlength="2" maxlength="160" required placeholder="Block, room, or area"></label>
+            </div>
+            <label>Short title <span aria-hidden="true">*</span><input name="title" minlength="8" maxlength="160" required placeholder="Example: Broken water pipe near Block C"></label>
+            <label>Description <span aria-hidden="true">*</span><textarea name="description" minlength="20" maxlength="5000" rows="7" required placeholder="Explain what happened, when it began, and how it affects the college."></textarea></label>
+            <label class="file-field" for="issueImage"><strong>Issue photograph</strong><span>Optional · JPEG, PNG, or WebP · maximum 8 MB</span><input id="issueImage" name="issueImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <div id="issue-preview" class="image-preview"></div>
+          </div>
+          <p class="privacy-note">By submitting, you understand that your full name, role, and complaint details will be public. Your credential/ID remains private and is available only to the protected admin workspace.</p>
+          <button class="button primary submit-wide" type="submit">Submit complaint</button>
+          <p id="report-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+        <section id="report-preview" class="report-preview" aria-live="polite" hidden></section>
+      </section>
+    </main>
+    <footer class="site-footer page-width"><div><strong>MRSM Online.</strong><p>Never report that an emergency can wait. Contact the appropriate college emergency channel first.</p></div><p>Provided by <a href="https://mozzabot.vercel.app/">MozzaBot</a></p></footer>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+# MRSM Online Complaint Portal
+
+MRSM Online is an independently operated MozzaBot service for reporting and
+following public complaints for MRSM institutions.
+
+The portal at https://sk-mrsm.vercel.app/ lets users choose an MRSM before
+viewing that institution's complaints or submitting a report. Public complaint
+records include the reporter's full name and role, category, location, status,
+and resolution evidence. Reporter credentials and college IDs are private.
+
+Resolved complaints remain public and are not deleted. Staff resolution
+requires a note and proof photograph. Administrative and staff routes are
+protected and are not public search content.
+
+Primary sections:
+- / : choose an MRSM institution
+- /{institution}/ : institution portal and recent complaints
+- /{institution}/complaints/ : public complaint feed
+- /{institution}/report/ : complaint form
+
+Provider: MozzaBot
+Website: https://mozzabot.vercel.app/

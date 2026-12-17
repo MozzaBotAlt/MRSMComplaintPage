@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f1d">
+    <meta name="description" content="MRSM Online ialah portal aduan bebas oleh MozzaBot untuk komuniti MRSM melapor, mengikuti dan menyemak isu kolej.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sk-mrsm.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MRSM Online">
+    <meta property="og:title" content="MRSM Online Complaint Portal by MozzaBot">
+    <meta property="og:description" content="Choose your MRSM, report a problem, and follow its public resolution.">
+    <meta property="og:url" content="https://sk-mrsm.vercel.app/">
+    <meta property="og:image" content="https://sk-mrsm.vercel.app/icons/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/favico.ico" sizes="any">
+    <link rel="icon" href="/icons/favico.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <title>MRSM Online | Portal Aduan MRSM oleh MozzaBot</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MRSM Online Complaint Portal",
+        "url": "https://sk-mrsm.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "A public portal for MRSM communities to submit and follow college complaints.",
+        "creator": {
+          "@type": "Organization",
+          "name": "MozzaBot",
+          "url": "https://mozzabot.vercel.app/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is MRSM Online an official MARA service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. MRSM Online is independently provided by MozzaBot for MRSM communities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which reporter details are public?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The reporter's full name and role are public, while the submitted college credential or ID remains private."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a resolved complaint be deleted?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Resolved complaints remain public with status history and resolution evidence."
+            }
+          }
+        ]
+      }
+    </script>
+    <script src="/assets/config.js"></script>
+    <script src="/assets/i18n.js" defer></script>
+    <script type="module" src="/assets/public.js"></script>
+  </head>
+  <body data-page="root">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="MRSM Online home">
+        <img class="mrsm-mark" src="/icons/mrsm-logo.png" alt="Logo MRSM" width="44" height="44">
+        <span class="wordmark-copy"><span>MRSM Online<span class="period">.</span></span><small class="brand-provider"><img src="/icons/favico.png" alt="">MozzaBot</small></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#institutions">Choose MRSM</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero page-width">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Community reporting for MRSM</p>
+          <h1>One portal.<br><span>Your MRSM.</span></h1>
+          <p class="lead">Choose a college, report a problem, and follow the work through to verified resolution.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#institutions">Choose your MRSM</a>
+            <a class="button secondary" href="#how-it-works">See how it works</a>
+          </div>
+          <p class="independent-note">An independent digital service provided by <a href="https://mozzabot.vercel.app/">MozzaBot</a>. MRSM information follows the <a href="https://www.mara.gov.my/bm/pendidikan/mrsm/program-sistem-pendidikan-mrsm/" target="_blank" rel="noopener noreferrer">official MARA reference</a>.</p>
+        </div>
+        <div class="hero-visual" aria-label="MRSM Online complaint lifecycle">
+          <div class="signal-card">
+            <span class="signal-label">01 · Report</span>
+            <strong>Describe the issue</strong>
+            <p>Choose your MRSM and submit clear details.</p>
+          </div>
+          <div class="signal-card offset">
+            <span class="signal-label">02 · Follow</span>
+            <strong>See public progress</strong>
+            <p>New and in-progress issues stay visible.</p>
+          </div>
+          <div class="signal-card">
+            <span class="signal-label">03 · Verify</span>
+            <strong>Review the proof</strong>
+            <p>Resolved issues include a photo of the completed work.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="institutions" class="section page-width" aria-labelledby="institution-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Choose your college</p>
+            <h2 id="institution-heading">Which MRSM are you reporting?</h2>
+          </div>
+          <p class="metric"><strong id="institution-count">—</strong><span>active institutions</span></p>
+        </div>
+        <label class="search-field" for="institution-search">
+          Find your MRSM
+          <input id="institution-search" type="search" placeholder="Search institution, short name, or region" autocomplete="off">
+        </label>
+        <p id="portal-status" class="status" role="status" aria-live="polite"></p>
+        <div id="institution-list" class="institution-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="how-it-works" class="section section-tint">
+        <div class="page-width">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A visible workflow</p>
+              <h2>From concern to confirmed resolution.</h2>
+            </div>
+          </div>
+          <div class="step-grid">
+            <article><span>01</span><h3>Select the correct MRSM</h3><p>Complaints belong to one institution and never mix with another college’s feed.</p></article>
+            <article><span>02</span><h3>Report the issue</h3><p>Provide your name, role, private college credential, location, and clear details.</p></article>
+            <article><span>03</span><h3>Follow the public record</h3><p>Your name and role are public, but your reporter credential is never included in the public feed.</p></article>
+            <article><span>04</span><h3>See the evidence</h3><p>Staff can resolve an issue only with a note and a photograph of the completed work.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section page-width mrsm-context" aria-labelledby="mrsm-context-title">
+        <p class="eyebrow">Maktab Rendah Sains MARA</p>
+        <h2 id="mrsm-context-title">Built around the MRSM community.</h2>
+        <p class="lead">MARA identifies MRSM as a secondary education network focused on science and technology, with a STEM mission and 57 institutions across Malaysia. MRSM Online helps each college keep local issues visible and trackable.</p>
+        <a class="text-link" href="https://www.mara.gov.my/bm/pendidikan/mrsm/program-sistem-pendidikan-mrsm/" target="_blank" rel="noopener noreferrer">Read the official MARA MRSM page →</a>
+      </section>
+
+      <section id="faq" class="section page-width" aria-labelledby="faq-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Answer first</p><h2 id="faq-heading">Questions about reporting</h2></div>
+        </div>
+        <div class="faq-list">
+          <details><summary>Is MRSM Online an official MARA service?</summary><p>No. It is independently provided by MozzaBot for MRSM communities and is not presented as an official MARA system.</p></details>
+          <details><summary>Which reporter details are public?</summary><p>The reporter’s full name and role are public on the complaint. The submitted credential or college ID remains private.</p></details>
+          <details><summary>Can a resolved complaint be deleted?</summary><p>No. Resolved complaints remain visible with their status history and resolution evidence.</p></details>
+          <details><summary>What should I upload?</summary><p>Upload a clear JPEG, PNG, or WebP image showing the issue. Do not include unrelated students, sensitive documents, or private information.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <div><strong>MRSM Online.</strong><p>Independent complaint reporting for MRSM communities.</p></div>
+      <p>Provided by <a href="https://mozzabot.vercel.app/">MozzaBot</a> · <a href="/staff/">Staff</a> · <a href="/admin/">Admin</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "mrsm-online-complaint-portal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/frontend.test.mjs",
+    "check": "npm test"
+  }
+}

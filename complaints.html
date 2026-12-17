@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f1d">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Review searchable public complaints and verified resolution evidence for the selected MRSM.">
+    <link rel="canonical" href="https://sk-mrsm.vercel.app/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/favico.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <title>Public Complaints | MRSM Online</title>
+    <script src="/assets/config.js"></script>
+    <script src="/assets/i18n.js" defer></script>
+    <script type="module" src="/assets/public.js"></script>
+  </head>
+  <body data-page="complaints">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/"><img class="mrsm-mark" src="/icons/mrsm-logo.png" alt="Logo MRSM" width="44" height="44"><span class="wordmark-copy"><span>MRSM Online<span class="period">.</span></span><small class="brand-provider"><img src="/icons/favico.png" alt="">MozzaBot</small></span></a>
+      <nav aria-label="College navigation"><a href="/">Change MRSM</a><a href="#" onclick="history.back(); return false;">Back</a><a class="nav-action" id="feed-report-link" href="/report/">Report issue</a></nav>
+    </header>
+    <main id="main" class="section page-width">
+      <div id="complaints-shell">
+      <div class="section-heading">
+        <div><p class="eyebrow">Transparent issue log</p><h1 id="feed-title">Public complaints</h1><p class="muted">Reporter credentials and private identity fields are excluded from this feed.</p></div>
+      </div>
+      <section id="featured-complaint" class="featured-complaint" hidden></section>
+      <form id="complaint-filters" class="filter-bar">
+        <label>Search<input name="q" type="search" placeholder="Title, description, or location"></label>
+        <label>Status<select name="status"><option value="">All statuses</option><option value="new">New</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select></label>
+        <label>Category<select name="category"><option value="">All categories</option><option value="facilities">Facilities</option><option value="cleanliness">Cleanliness</option><option value="safety">Safety</option><option value="academic">Academic</option><option value="food">Food</option><option value="hostel">Hostel</option><option value="technology">Technology</option><option value="welfare">Welfare</option><option value="other">Other</option></select></label>
+        <label>Location<input name="location" type="search" placeholder="e.g. Block C"></label>
+        <div class="filter-actions"><button class="button primary" type="submit">Apply</button><button class="button ghost" type="reset">Reset</button></div>
+      </form>
+      <p id="complaint-status" class="status" role="status" aria-live="polite"></p>
+      <div id="complaint-list" class="complaint-list"></div>
+      <div id="complaint-pagination" class="pagination"></div>
+      </div>
+    </main>
+    <footer class="site-footer page-width"><div><strong>MRSM Online.</strong><p>Resolved records stay visible and are never deleted.</p></div><p>Provided by <a href="https://mozzabot.vercel.app/">MozzaBot</a></p></footer>
+  </body>
+</html>

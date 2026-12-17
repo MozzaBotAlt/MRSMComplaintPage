@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f1d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Protected MRSM Online staff complaint workspace.">
+    <link rel="icon" href="/icons/favico.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <title>Staff Workspace | MRSM Online</title>
+    <script src="/assets/config.js"></script>
+    <script src="/assets/i18n.js" defer></script>
+    <script type="module" src="/assets/staff.js"></script>
+  </head>
+  <body data-page="staff">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/"><img class="mrsm-mark" src="/icons/mrsm-logo.png" alt="Logo MRSM" width="44" height="44"><span class="wordmark-copy"><span>MRSM Online<span class="period">.</span></span><small class="brand-provider"><img src="/icons/favico.png" alt="">MozzaBot</small></span></a>
+      <nav><a href="/">Public portal</a><button id="staff-signout" class="button ghost" type="button" hidden>Sign out</button></nav>
+    </header>
+    <main id="main" class="workspace-page page-width">
+      <section id="staff-login" class="auth-layout">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span> Authorized operations</p>
+          <h1>Resolve issues.<br><span>Keep the record.</span></h1>
+          <p class="lead">Use the rotating staff code supplied by the MRSM Online administrator.</p>
+          <ul class="security-list">
+            <li>Staff credentials are exchanged for a signed session.</li>
+            <li>Resolved complaints require a note and proof photograph.</li>
+            <li>Resolved issues remain public and cannot be deleted.</li>
+          </ul>
+        </div>
+        <section class="auth-panel">
+          <p class="eyebrow">Staff sign in</p>
+          <h2>Continue to workspace</h2>
+          <form id="staff-login-form">
+            <label>Staff access code<input id="staff-code" type="password" autocomplete="current-password" minlength="1" maxlength="128" required autofocus></label>
+            <button class="button primary submit-wide" type="submit">Verify and continue</button>
+            <p id="staff-login-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+
+      <section id="staff-workspace" hidden>
+        <header class="workspace-header">
+          <div><p class="eyebrow">Staff workspace</p><h1>Complaint operations</h1><p class="muted">Progress and proof updates are permanent, public audit events.</p></div>
+          <span class="secure-badge"><span class="status-dot"></span> Staff session</span>
+        </header>
+        <div class="workspace-toolbar">
+          <label>MRSM institution<select id="staff-institution" required><option value="">Choose MRSM</option></select></label>
+          <label>Status<select id="staff-status-filter"><option value="">All open states</option><option value="new">New</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option></select></label>
+          <button id="staff-refresh" class="button secondary" type="button">Refresh</button>
+        </div>
+        <p id="staff-work-status" class="status" role="status" aria-live="polite"></p>
+        <div id="staff-complaints" class="complaint-list"></div>
+      </section>
+    </main>
+  </body>
+</html>

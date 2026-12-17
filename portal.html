@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080f1d">
+    <meta name="description" content="Choose, report, and review public MRSM complaint issues through MRSM Online.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sk-mrsm.vercel.app/">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/favico.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <title>MRSM Complaint Portal | MRSM Online</title>
+    <script src="/assets/config.js"></script>
+    <script src="/assets/i18n.js" defer></script>
+    <script type="module" src="/assets/public.js"></script>
+  </head>
+  <body data-page="institution">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/"><img class="mrsm-mark" src="/icons/mrsm-logo.png" alt="Logo MRSM" width="44" height="44"><span class="wordmark-copy"><span>MRSM Online<span class="period">.</span></span><small class="brand-provider"><img src="/icons/favico.png" alt="">MozzaBot</small></span></a>
+      <nav aria-label="College navigation"><a href="/">Change MRSM</a><a data-href-suffix="complaints/" href="/complaints/">Public issues</a><a class="nav-action" data-href-suffix="report/" href="/report/">Report issue</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero compact page-width" id="institution-main">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Selected MRSM</p>
+          <h1 id="institution-name">Loading your MRSM…</h1>
+          <p id="institution-lead" class="lead">Loading the public complaint portal.</p>
+          <p id="institution-status" class="status" role="status" aria-live="polite"></p>
+          <div class="hero-actions">
+            <a class="button primary" data-href-suffix="report/" href="/report/">Report an issue</a>
+            <a class="button secondary" data-href-suffix="complaints/" href="/complaints/">Review all issues</a>
+          </div>
+        </div>
+        <div class="metric-grid" aria-label="Complaint totals">
+          <article class="metric-card"><span>New issues</span><strong id="count-new">—</strong></article>
+          <article class="metric-card"><span>In progress</span><strong id="count-progress">—</strong></article>
+          <article class="metric-card"><span>Resolved</span><strong id="count-resolved">—</strong></article>
+        </div>
+      </section>
+      <section class="section page-width" aria-labelledby="latest-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Latest activity</p><h2 id="latest-heading">Recent public issues</h2></div>
+          <a class="text-link" data-href-suffix="complaints/" href="/complaints/">View full feed →</a>
+        </div>
+        <div id="latest-complaints" class="complaint-grid"></div>
+      </section>
+    </main>
+    <footer class="site-footer page-width"><div><strong>MRSM Online.</strong><p>Public reporting, independent of staff and admin access.</p></div><p>Provided by <a href="https://mozzabot.vercel.app/">MozzaBot</a></p></footer>
+  </body>
+</html>
